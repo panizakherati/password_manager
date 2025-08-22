@@ -1,0 +1,124 @@
+import json
+import os
+from datetime import datetime
+from typing import Dict, List, Optional
+
+class Password:
+    """Class to represent a password entry"""
+    
+    def __init__(self, service: str, username: str, password: str):
+        self.service = service
+        self.username = username
+        self.password = password
+        self.created_at = datetime.now().isoformat()
+        self.updated_at = datetime.now().isoformat()
+    
+    def to_dict(self) -> Dict:
+        """Convert password to dictionary"""
+        return {
+            'service': self.service,
+            'username': self.username,
+            'password': self.password,
+            'created_at': self.created_at,
+            'updated_at': self.updated_at
+        }
+    
+    @classmethod
+    def from_dict(cls, data: Dict):
+        """TODO: Create Password from dictionary
+        
+        Hint: Create a new Password instance using data['service'], 
+        data['username'], and data['password'].
+        Don't forget to set created_at and updated_at from the data!
+        """
+        pass  # Remove this and implement
+
+class PasswordManager:
+    """Main password manager class"""
+    
+    def __init__(self, storage_file: str = "data/passwords.json"):
+        self.storage_file = storage_file
+        self.passwords: List[Password] = []
+        self.load_passwords()
+    
+    def load_passwords(self):
+        """Load passwords from file"""
+        if os.path.exists(self.storage_file):
+            try:
+                with open(self.storage_file, 'r') as f:
+                    data = json.load(f)
+                    self.passwords = [Password.from_dict(p) for p in data]
+            except (json.JSONDecodeError, KeyError) as e:
+                print(f"Warning: Could not load passwords file: {e}")
+                self.passwords = []
+        else:
+            self.passwords = []
+    
+    def save_passwords(self):
+        """TODO: Save passwords to file
+        
+        Steps:
+        1. Create directory if it doesn't exist (os.makedirs)
+        2. Convert self.passwords to list of dictionaries
+        3. Save as JSON with nice formatting (indent=2)
+        """
+        pass  # Remove this and implement
+    
+    def add_password(self, service: str, username: str, password: str) -> Password:
+        """Add a new password"""
+        # Check if already exists
+        for pwd in self.passwords:
+            if pwd.service.lower() == service.lower() and pwd.username == username:
+                raise ValueError(f"Password for {service}/{username} already exists")
+        
+        new_password = Password(service, username, password)
+        self.passwords.append(new_password)
+        self.save_passwords()
+        return new_password
+    
+    def get_password(self, service: str, username: Optional[str] = None) -> List[Password]:
+        """TODO: Get password(s) for a service
+        
+        Args:
+            service: Name of the service to search for
+            username: Optional username to filter by
+            
+        Returns:
+            List of matching Password objects
+            
+        Hint: Make the service search case-insensitive!
+        """
+        results = []
+        # TODO: Loop through self.passwords
+        # TODO: Check if service matches (case-insensitive)
+        # TODO: If username provided, also check username
+        # TODO: Add matching passwords to results
+        return results
+    
+    def update_password(self, service: str, username: str, new_password: str) -> Password:
+        """TODO: Update an existing password
+        
+        Find the password matching service and username,
+        update its password and updated_at timestamp,
+        save to file, and return the updated Password.
+        
+        Raise ValueError if not found.
+        """
+        pass  # Remove this and implement
+    
+    def delete_password(self, service: str, username: str) -> bool:
+        """Delete a password"""
+        for i, pwd in enumerate(self.passwords):
+            if pwd.service.lower() == service.lower() and pwd.username == username:
+                del self.passwords[i]
+                self.save_passwords()
+                return True
+        return False
+    
+    def list_all_services(self) -> List[str]:
+        """TODO: List all unique services
+        
+        Return a sorted list of all unique service names.
+        Hint: Use a set to get unique values, then sort!
+        """
+        pass  # Remove this and implement
