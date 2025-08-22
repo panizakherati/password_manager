@@ -25,13 +25,22 @@ class Password:
     
     @classmethod
     def from_dict(cls, data: Dict):
-        """TODO: Create Password from dictionary
+        """Create Password from dictionary
         
         Hint: Create a new Password instance using data['service'], 
         data['username'], and data['password'].
         Don't forget to set created_at and updated_at from the data!
         """
-        pass  # Remove this and implement
+        # Create a new Password instance using values from the dictionary
+        instance = cls(data['service'], data['username'], data['password'])
+
+        # Override the created_at timestamp with the value from the dictionary
+        instance.created_at = data["created_at"]
+
+        # Override the updated_at timestamp with the value from the dictionary
+        instance.updated_at = data["updated_at"]
+
+        return instance
 
 class PasswordManager:
     """Main password manager class"""
@@ -62,7 +71,7 @@ class PasswordManager:
         2. Convert self.passwords to list of dictionaries
         3. Save as JSON with nice formatting (indent=2)
         """
-        pass  # Remove this and implement
+
     
     def add_password(self, service: str, username: str, password: str) -> Password:
         """Add a new password"""

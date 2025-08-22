@@ -20,7 +20,7 @@ def add(service, username, password):
     except ValueError as e:
         click.echo(f"❌ Error: {e}", err=True)
 
-@click.command()
+@cli.command()
 @click.option('--service', prompt=True, help='Service name')
 @click.option('--username', default=None, help='Username (optional)')
 def get(service, username):
