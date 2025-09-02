@@ -121,7 +121,7 @@ class PasswordManager:
         return results
     
     def update_password(self, service: str, username: str, new_password: str) -> Password:
-        """TODO: Update an existing password
+        """ Update an existing password
         
         Find the password matching service and username,
         update its password and updated_at timestamp,
@@ -149,9 +149,10 @@ class PasswordManager:
         return False
     
     def list_all_services(self) -> List[str]:
-        """TODO: List all unique services
+        """ List all unique services
         
         Return a sorted list of all unique service names.
         Hint: Use a set to get unique values, then sort!
         """
-        pass  # Remove this and implement
+        all_services = {p.service for p in self.passwords}
+        return sorted(list(all_services))
