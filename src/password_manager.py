@@ -71,8 +71,19 @@ class PasswordManager:
         2. Convert self.passwords to list of dictionaries
         3. Save as JSON with nice formatting (indent=2)
         """
+        parent_dir = os.path.abspath('.')
+        directory = "data"
+        path = os.path.join(parent_dir, directory)
+        os.makedirs(path, exist_ok=True)
+        passwords_list = [p.to_dict() for p in self.passwords]
+        # passwords_list = []
+        # for p in self.passwords.values():
+        #     passwords_list.append(p.to_dict())
+        # f"{path}/passwords.json"
+        with open("data/passwords.json", "w") as f:
+            json.dump(passwords_list,f, indent=2)
 
-    
+
     def add_password(self, service: str, username: str, password: str) -> Password:
         """Add a new password"""
         # Check if already exists
