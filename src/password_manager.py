@@ -64,7 +64,7 @@ class PasswordManager:
             self.passwords = []
     
     def save_passwords(self):
-        """TODO: Save passwords to file
+        """Save passwords to file
         
         Steps:
         1. Create directory if it doesn't exist (os.makedirs)
@@ -97,7 +97,7 @@ class PasswordManager:
         return new_password
     
     def get_password(self, service: str, username: Optional[str] = None) -> List[Password]:
-        """TODO: Get password(s) for a service
+        """Get password(s) for a service
         
         Args:
             service: Name of the service to search for
@@ -109,10 +109,15 @@ class PasswordManager:
         Hint: Make the service search case-insensitive!
         """
         results = []
-        # TODO: Loop through self.passwords
-        # TODO: Check if service matches (case-insensitive)
-        # TODO: If username provided, also check username
-        # TODO: Add matching passwords to results
+        #Loop through self.passwords
+        for p in self.passwords:
+            if p.service.lower() == service.lower():
+                if username is None or p.username == username:
+                    results.append(p)
+        #Check if service matches (case-insensitive)
+
+        #If username provided, also check username
+        #Add matching passwords to results
         return results
     
     def update_password(self, service: str, username: str, new_password: str) -> Password:
