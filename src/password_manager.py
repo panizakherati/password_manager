@@ -129,7 +129,15 @@ class PasswordManager:
         
         Raise ValueError if not found.
         """
-        pass  # Remove this and implement
+        for p in self.passwords:
+            if p.service.lower()==service.lower() and p.username == username:
+                p.password = new_password
+                p.updated_at = datetime.now().isoformat()
+                self.save_passwords()
+                return p
+        raise ValueError(f"Password for service {service}/{username} not found.")
+    
+
     
     def delete_password(self, service: str, username: str) -> bool:
         """Delete a password"""
