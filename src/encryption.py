@@ -10,7 +10,7 @@ class SimpleEncryption:
         self.key = key
     
     def encrypt(self, text: str) -> str:
-        """TODO: Encrypt text using XOR
+        """ Encrypt text using XOR
         
         Steps:
         1. Create empty list for encrypted bytes
@@ -25,22 +25,30 @@ class SimpleEncryption:
         """
         encrypted = []
         for i, char in enumerate(text):
-            # TODO: XOR character with key character
-            # key_char = self.key[i % len(self.key)]
-            # encrypted_char = ord(char) ^ ord(key_char)
-            # encrypted.append(encrypted_char)
-            pass
+            #XOR character with key character
+            key_char = self.key[i % len(self.key)]
+            encrypted_char = ord(char) ^ ord(key_char)
+            encrypted.append(encrypted_char)
+
         
-        # TODO: Convert to base64
-        # return base64.b64encode(bytes(encrypted)).decode('utf-8')
-        return text  # Remove this line
+        # Convert to base64
+        return base64.b64encode(bytes(encrypted)).decode('utf-8')
+
     
     def decrypt(self, encrypted: str) -> str:
-        """TODO: Decrypt text
+        """Decrypt text
         
         XOR encryption is symmetric, so decryption is the same process!
         1. Decode from base64
         2. XOR each byte with key
         3. Convert back to string
         """
-        pass  # Remove this and implement
+        # 1. Decode from base64
+        encrypted_bytes = base64.b64decode(encrypted)
+        decrypted = []
+        for i, byte in enumerate(encrypted_bytes):
+            key_char = self.key[i % len(self.key)]
+            # 2. XOR each byte with key
+            decrypted_char = byte ^ ord(key_char)
+            decrypted.append(chr(decrypted_char))
+        return "".join(decrypted)
