@@ -154,5 +154,5 @@ class PasswordManager:
         Return a sorted list of all unique service names.
         Hint: Use a set to get unique values, then sort!
         """
-        all_services = {p.service for p in self.passwords}
-        return sorted(list(all_services))
+        all_services = {p.service.title() for p in self.passwords}
+        return sorted(list(set(all_services)))
