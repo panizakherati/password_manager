@@ -1,7 +1,7 @@
 import click
 import getpass
 from password_manager import PasswordManager
-
+from encryption import SimpleEncryption
 @click.group()
 def cli():
     """Simple Password Manager CLI"""
@@ -14,20 +14,21 @@ def cli():
 def add(service, username, password):
     """Add a new password"""
     manager = PasswordManager()
+    encryptor = SimpleEncryption()
     try:
-        pwd = manager.add_password(service, username, password)
+        pwd = manager.add_password(service, username, encryptor.encrypt(password))
         click.echo(f"✅ Password added for {service}")
     except ValueError as e:
         click.echo(f"❌ Error: {e}", err=True)
 
-@click.command()
+@cli.command()
 @click.option('--service', prompt=True, help='Service name')
 @click.option('--username', default=None, help='Username (optional)')
 def get(service, username):
     """Get password for a service"""
     manager = PasswordManager()
     passwords = manager.get_password(service, username)
-    
+    decryptor = SimpleEncryption()
     if not passwords:
         click.echo(f"No passwords found for {service}")
         return
@@ -35,7 +36,7 @@ def get(service, username):
     click.echo(f"\n📔 Passwords for {service}:")
     for pwd in passwords:
         click.echo(f"  Username: {pwd.username}")
-        click.echo(f"  Password: {pwd.password}")
+        click.echo(f"  Password: {decryptor.decrypt(pwd.password)}")
         click.echo(f"  Updated: {pwd.updated_at}\n")
 
 @cli.command()
